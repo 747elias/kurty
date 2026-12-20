@@ -4,7 +4,8 @@ voci_back = []
 input_first = 0
 input_second = 0
 knew_it = 0
-
+adding1 = 0
+adding2 = 0
 word_check = 0
 
 print("Please enter your vocabulary.")
@@ -39,11 +40,10 @@ for i in range(len(voci_front)):
             word_check = input("Please enter the Definition so you learn it: ")
 
             if word_check == voci_back[i]:
-                voci_front[i] = adding
-                voci_front.append(adding)
-                del voci_back[i]
-                del voci_front[i]
-                voci_back.append(word_check)
+                adding1 = voci_front.pop(i)
+                voci_front.append(adding1)
+                adding2 = voci_back.pop(i)
+                voci_back.append(adding2)
         i = i - 1
 
     if knew_it == 2:
