@@ -32,11 +32,20 @@ for i in range(len(voci_front)):
 
     if knew_it == 1:
         print("No problem the word was added ad the end.")
-        word_check = input("Please enter the Definition so you learn it: ")
 
-        if word_check == voci_back[i]:
-            voci_front[i] = adding
-            del voci_back[i]
-            del voci_front[i]
-            voci_front.append(adding)
-            voci_back.append(word_check)
+        while word_check != voci_back[i]:
+
+            word_check = input("Please enter the Definition so you learn it: ")
+
+            if word_check == voci_back[i]:
+                voci_front[i] = adding
+                del voci_back[i]
+                del voci_front[i]
+                voci_front.append(adding)
+                voci_back.append(word_check)
+        i = i - 1
+
+    if knew_it == 2:
+        print("Nice!")
+
+print("Finished, great job!")
