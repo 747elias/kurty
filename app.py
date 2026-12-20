@@ -1,4 +1,4 @@
-print("Hi, I'm Kurty your personal flashcard assistant")
+print("Hi, I'm Kurty your personal flashcard assistant!")
 voci_front = []
 voci_back = []
 input_first = 0
@@ -12,16 +12,15 @@ learned = 0
 
 print("Please enter your vocabulary.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back.")
-print("When you want to stop, enter exit as the first and second word.")
+print("When you want to stop just enter nothing.")
 
 while True:
     input_first = input("First word: ")
-    input_second = input("Definition: ")
-    if input_first == "exit" and input_second == "exit":
+    if input_first == "":
         break
-    else:
-        voci_front.append(input_first)
-        voci_back.append(input_second)
+    input_second = input("Definition: ")
+    voci_front.append(input_first)
+    voci_back.append(input_second)
 
 print("Great, now we will start learning!")
 print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't know the word and press 2 if you knew it ")
