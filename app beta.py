@@ -22,6 +22,9 @@ had_first_try_right = 0
 had_wrong_list = []
 q = 0
 
+mode = 0
+answer = 0
+
 print("Please enter your vocabulary.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back.")
 print("When you want to stop just enter nothing.")
@@ -36,52 +39,89 @@ while True:
 
 print("Great, now we will start learning!")
 print("Flashcard mode (0) or writing mode (1)")
+mode = input("")
 
+if mode == "0":
+    print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't know the word and press 2 if you knew it")
 
-print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't know the word and press 2 if you knew it")
+    while voci_front:
+        word_check = ""
+        print("Front word: ", voci_front[0])
 
+        input("Press Enter to continue...")
 
+        print("Definition: ", voci_back[0])
+        right_word = voci_back[0]
 
-while voci_front:
-    word_check = ""
-    print("Front word: ", voci_front[0])
+        knew_it = input("Please enter 1 if you didn't know the word and 2 if you knew it: ")
 
-    input("Press Enter to continue...")
+        if knew_it == "1":
+            print("No problem.")
+            had_wrong = had_wrong + 1
 
-    print("Definition: ", voci_back[0])
-    right_word = voci_back[0]
+            had_wrong_list.append(right_word)
 
-    knew_it = input("Please enter 1 if you didn't know the word and 2 if you knew it: ")
+            while word_check != right_word:
 
-    if knew_it == "1":
-        print("No problem.")
-        had_wrong = had_wrong + 1
+                word_check = input("Please enter the Definition so you learn it: ")
 
-        had_wrong_list.append(right_word)
+                if word_check == right_word:
+                    adding1 = voci_front.pop(0)
+                    voci_front.append(adding1)
+                    adding2 = voci_back.pop(0)
+                    voci_back.append(adding2)
+                    print("Right")
 
-        while word_check != right_word:
+        if knew_it == "2":
+            if voci_back[0] in had_wrong_list:
+                q = 1
+            else:
+                had_first_try_right = had_first_try_right + 1
 
-            word_check = input("Please enter the Definition so you learn it: ")
+            del voci_front[0]
+            del voci_back[0]
+            print("Nice!")
+            learned = learned + 1
 
-            if word_check == right_word:
-                adding1 = voci_front.pop(0)
-                voci_front.append(adding1)
-                adding2 = voci_back.pop(0)
-                voci_back.append(adding2)
-                print("Right")
+    print("Finished, great job! You learned", learned, "words!")
+    print("Stats:")
+    print("You had", had_wrong, "words wrong!")
+    print("You did ", had_first_try_right, "words first try right!")
 
-    if knew_it == "2":
-        if voci_back[0] in had_wrong_list:
-            q = 1
+if mode == "1":
+    while voci_front:
+        word_check = ""
+        print("Front word: ", voci_front[0])
+
+        answer = input("Enter the Defenition: ")
+
+        if answer == voci_back[0]:
+             if voci_back[0] in had_wrong_list:
+                q = 1
+             else:
+                had_first_try_right = had_first_try_right + 1
+             del voci_front[0]
+             del voci_back[0]
+             print("Nice!")
+             learned = learned + 1
         else:
-            had_first_try_right = had_first_try_right + 1
+            right_word = voci_back[0]
+            print("No problem.")
+            had_wrong = had_wrong + 1
+            had_wrong_list.append(right_word)
+            while word_check != right_word:
 
-        del voci_front[0]
-        del voci_back[0]
-        print("Nice!")
-        learned = learned + 1
+                word_check = input("Please enter the Definition: ")
 
-print("Finished, great job! You learned", learned, "words!")
-print("Stats:")
-print("You had", had_wrong, "words wrong!")
-print("You did ", had_first_try_right, "words first try right!")
+                if word_check == right_word:
+                    adding1 = voci_front.pop(0)
+                    voci_front.append(adding1)
+                    adding2 = voci_back.pop(0)
+                    voci_back.append(adding2)
+                    print("Right")
+
+
+    print("Finished, great job! You learned", learned, "words!")
+    print("Stats:")
+    print("You had", had_wrong, "words wrong!")
+    print("You did ", had_first_try_right, "words first try right!")
