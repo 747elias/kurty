@@ -17,6 +17,11 @@ word_check = 0
 right_word = 0
 learned = 0
 
+had_wrong = 0
+had_first_try_right = 0
+had_wrong_list = []
+q = 0
+
 print("Please enter your vocabulary.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back.")
 print("When you want to stop just enter nothing.")
@@ -47,6 +52,9 @@ while voci_front:
 
     if knew_it == "1":
         print("No problem.")
+        had_wrong = had_wrong + 1
+
+        had_wrong_list.append(right_word)
 
         while word_check != right_word:
 
@@ -60,9 +68,17 @@ while voci_front:
                 print("Right")
 
     if knew_it == "2":
+        if voci_back[0] in had_wrong_list:
+            q = 1
+        else:
+            had_first_try_right = had_first_try_right + 1
+
         del voci_front[0]
         del voci_back[0]
         print("Nice!")
         learned = learned + 1
 
 print("Finished, great job! You learned", learned, "words!")
+print("Stats:")
+print("You had", had_wrong, "words wrong!")
+print("You did ", had_first_try_right, "words first try right!")
