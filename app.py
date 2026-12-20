@@ -125,3 +125,5 @@ if mode == "1":
     print("Stats:")
     print("You had", had_wrong, "words wrong!")
     print("You did ", had_first_try_right, "words first try right!")
+
+print("If I could help you, please consider starring my maker repo at https://github.com/747elias/kurty")
