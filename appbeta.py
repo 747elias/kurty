@@ -33,7 +33,7 @@ while voci_front:
     input("Press Enter to continue...")
 
     print("Definition: ", voci_back[i])
-    right_word = voci_front[i]
+    right_word = voci_back[i]
 
     knew_it = int(
         input("Please enter 1 if you didn't know the word and 2 if you knew it: ")
