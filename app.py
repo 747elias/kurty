@@ -3,6 +3,8 @@ voci_front = []
 voci_back = []
 input_first = 0
 input_second = 0
+knew_it = 0
+adding = 0
 
 print("Please enter your vocabulary.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back. When you want to stop, enter exit as the first and second word")
@@ -16,3 +18,25 @@ while True:
         voci_front.append(input_first)
         voci_back.append(input_second)
 
+print("Great, now we will start learning!")
+print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't knew the word and press 2 if you knew it ")
+
+for i in range(len(voci_front)):
+    print("Front word: ", voci_front[i])
+
+    input("Press Enter to continue...")
+
+    print("Definition: ", voci_back[i])
+
+    knew_it = int(input("Please enter 1 if you didn't know the word and 2 if you knew it: "))
+
+    if knew_it == 1:
+        print("No problem the word was added ad the end.")
+        word_check = input("Please enter the Definition so you learn it: ")
+
+        if word_check == voci_back[i]:
+            voci_front[i] = adding
+            del voci_back[i]
+            del voci_front[i]
+            voci_front.append(adding)
+            voci_back.append(word_check)
