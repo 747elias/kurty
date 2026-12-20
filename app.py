@@ -4,7 +4,8 @@ voci_back = []
 input_first = 0
 input_second = 0
 knew_it = 0
-adding = 0
+
+word_check = 0
 
 print("Please enter your vocabulary.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back. When you want to stop, enter exit as the first and second word")
@@ -39,9 +40,9 @@ for i in range(len(voci_front)):
 
             if word_check == voci_back[i]:
                 voci_front[i] = adding
+                voci_front.append(adding)
                 del voci_back[i]
                 del voci_front[i]
-                voci_front.append(adding)
                 voci_back.append(word_check)
         i = i - 1
 
@@ -49,3 +50,5 @@ for i in range(len(voci_front)):
         print("Nice!")
 
 print("Finished, great job!")
+print(voci_front)
+print(voci_back)
