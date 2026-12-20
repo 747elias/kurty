@@ -25,7 +25,7 @@ q = 0
 mode = 0
 answer = 0
 
-print("Please enter your vocabulary.")
+print("Please enter your vocabulary/flashcards.")
 print("You always need to enter two words. The first word will be on the front page of the flashcard and the second one on the back.")
 print("When you want to stop just enter nothing.")
 
