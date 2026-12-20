@@ -51,6 +51,7 @@ while voci_front:
                 voci_front.append(adding1)
                 adding2 = voci_back.pop(0)
                 voci_back.append(adding2)
+                print("Right")
 
     if knew_it == "2":
         del voci_front[0]
