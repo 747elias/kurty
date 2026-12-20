@@ -1,7 +1,7 @@
 [project]
 name = "kurty"
-version = "0.1.0"
-description = "Add your description here"
+version = "1.1.2"
+description = "Hi, this is Kurty a simple Terminal based flashcard system build in Python."
 readme = "README.md"
 authors = [
     { name = "Elias Hahn", email = "eliasmhahn@gmail.com" }
