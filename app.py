@@ -23,7 +23,7 @@ while True:
         voci_back.append(input_second)
 
 print("Great, now we will start learning!")
-print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't knew the word and press 2 if you knew it ")
+print("You will see the front side of the flashcard. After you press Enter, the back will be revealed and then you can press 1 or 2. Please press 1 if you didn't know the word and press 2 if you knew it ")
 
 
 
@@ -39,7 +39,7 @@ while voci_front:
     knew_it = input("Please enter 1 if you didn't know the word and 2 if you knew it: ")
 
     if knew_it == "1":
-        print("No problem the word was added ad the end.")
+        print("No problem.")
 
         while word_check != right_word:
 
