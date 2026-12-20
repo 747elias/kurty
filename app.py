@@ -1,3 +1,10 @@
+print(r"""
+ _  ___   _ ____  _______   __
+| |/ / | | |  _ \|_   _\ \ / /
+| ' /| | | | |_) | | |  \ V / 
+| . \| |_| |  _ <  | |   | |  
+|_|\_\\___/|_| \_\ |_|   |_|  
+""")
 print("Hi, I'm Kurty your personal flashcard assistant!")
 voci_front = []
 voci_back = []
