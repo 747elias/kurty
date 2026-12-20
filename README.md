@@ -2,7 +2,7 @@
 
 Kurty is a really simple terminal-based flashcard app written in Python. Enter your voci or flashcards and start learning in 2 modes. You can choose from normal flashcard mode or from the writing mode. An the best complettlything at the end Kurty shows you how you did!
 
-Try it here https://github.com/747elias/kurty
+Try it here https://747elias.github.io/kurty/
 
 ## Features
 - Add your own vocabulary/flashcards
